@@ -21,7 +21,7 @@ public class GetQuote(ServiceRequest calculator)
             try
             {
                 decimal total = calculator.TryCalculateQuote(request);
-                return $"Your quote is: {total:C}";
+                return $"{total:C}";
             }
                 catch(ArgumentOutOfRangeException ex)
             {
