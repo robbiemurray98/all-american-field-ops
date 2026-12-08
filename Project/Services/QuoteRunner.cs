@@ -1,3 +1,4 @@
+using System;
 using Project.Models;
 
 namespace Project.Services;
@@ -8,7 +9,8 @@ public class GetQuote(ServiceRequest calculator)
     {
         if (!int.TryParse(input, out int squareFootage))
         {
-            return "Please enter a whole number.";
+            throw new FormatException($"'{input}' is not a valid square footage. Please enter a whole number." );
+            
         } 
         
             var request = new Quote
