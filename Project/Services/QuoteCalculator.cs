@@ -1,8 +1,8 @@
-// using Project.Models;
+// using Project.DTOs;
 
 using System;
 using System.Threading;
-using Project.Models;
+using Project.DTOs;
 
 namespace Project.Services;
 
@@ -45,7 +45,7 @@ public class ServicesList
 public class ServiceRequest
 {
 
-    public decimal TryCalculateQuote(Quote request)
+    public decimal TryCalculateQuote(QuoteDto request)
     {
 
 

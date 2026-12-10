@@ -1,6 +1,6 @@
 ﻿using System;
 using Microsoft.Extensions.DependencyInjection;
-using Project.Models;
+using Project.DTOs;
 using Project.Services;
 
 var input = "40000";

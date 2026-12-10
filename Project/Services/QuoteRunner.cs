@@ -1,5 +1,5 @@
 using System;
-using Project.Models;
+using Project.DTOs;
 
 namespace Project.Services;
 
@@ -13,7 +13,7 @@ public class GetQuote(ServiceRequest calculator)
             
         } 
         
-            var request = new Quote
+            var request = new QuoteDto
             {
                 Service = service,
                 SquareFootage = squareFootage
