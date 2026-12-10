@@ -1,6 +1,6 @@
 using Xunit;
 using Project.Services;
-using Project.Models;
+using Project.DTOs;
 
 namespace FieldOps.Tests.Services;
 
@@ -24,7 +24,7 @@ public class ServiceRequestTests
     public void TryCalculateQuote_ZeroOrNegativeSquareFootage_ThrowsOutOfRangeException(decimal invalidSqft)
     {
 
-        var quote = new Quote
+        var quote = new QuoteDto
         {
             Service = _mowingService,
             SquareFootage = invalidSqft
@@ -46,7 +46,7 @@ public class ServiceRequestTests
     public void TryCalculateQuote_AboveMaxSquareFootage_ArgumentOutOfRangeException(decimal invalidSqFt)
     {
 
-        var quote = new Quote
+        var quote = new QuoteDto
         {
             Service = _mowingService,
             SquareFootage = invalidSqFt
