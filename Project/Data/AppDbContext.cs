@@ -43,6 +43,8 @@ public class AppDbContext : DbContext
             entity.Property(q => q.ServiceName).IsRequired().HasMaxLength(100);
 
             entity.Property(q => q.SquareFootage).HasMaxLength(100);
+
+            entity.Property(q => q.SquareFootage).HasPrecision(10, 2);
         });
     }
 

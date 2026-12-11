@@ -49,7 +49,8 @@ namespace FieldOps.Migrations
 
                     b.Property<decimal>("SquareFootage")
                         .HasMaxLength(100)
-                        .HasColumnType("decimal(65,30)");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
 
                     b.HasKey("Id");
 
