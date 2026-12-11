@@ -26,4 +26,24 @@ public class AppDbContext : DbContext
         }
     }
 
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<QuoteEntity>(entity =>
+        {
+            entity.ToTable("quotes");
+
+            entity.HasKey(q => q.Id);
+
+            entity.Property(q => q.CalculatedTotal).HasPrecision(10, 2);
+
+            entity.Property(q => q.CustomerName).IsRequired().HasMaxLength(100);
+
+            entity.Property(q => q.ServiceName).IsRequired().HasMaxLength(100);
+
+            entity.Property(q => q.SquareFootage).HasMaxLength(100);
+        });
+    }
+
 }
